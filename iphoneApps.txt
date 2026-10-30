@@ -1,0 +1,32 @@
+#include <AccelStepper.h>
+
+const int STEPS = 2048;    // one turn of a 28BYJ-48
+const int SEGMENTS = 8;    // 256 steps each
+const int BUTTON = 2;
+// four wires, full steps: pins IN1, IN3, IN2, IN4
+AccelStepper wheel(AccelStepper::FULL4WIRE, 8, 10, 9, 11);
+
+const char* PRIZES[] = {"50", "100", "200", "AGAIN",
+                        "500", "x2", "1000", "JACKPOT"};
+int at = 0;  // the segment under the pointer
+
+void setup() {
+  pinMode(BUTTON, INPUT);
+  wheel.setMaxSpeed(24 * STEPS / 60.0);  // steps a second
+  wheel.setAcceleration(1200);
+  Serial.begin(9600);
+  randomSeed(analogRead(A0));
+}
+
+void loop() {
+  if (digitalRead(BUTTON) == HIGH) {
+    int prize = random(SEGMENTS);
+    int ahead = (prize - at + SEGMENTS) % SEGMENTS;
+    long steps = (1 * SEGMENTS + ahead) * (STEPS / SEGMENTS);
+    wheel.move(steps);
+    wheel.runToPosition();  // speed up, spin, slow down onto it
+    at = prize;
+    Serial.print("Landed on ");
+    Serial.println(PRIZES[at]);
+  }
+}
