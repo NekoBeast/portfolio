@@ -76,6 +76,21 @@ export const ProjectsGrid = styled.div`
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 `;
+export const ImageContainer = styled.div<{ bgimage?: string }>`
+  aspect-ratio: 4 / 5;
+  /* background-color: #f1f5f9; */
+  border: 2px solid #000000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  ${(props) => props.bgimage && `background-image: url(${props.bgimage});`}
+  background-size:cover;
+`;
 
 export const ProjectCard = styled.div`
   border: 4px solid #000000;

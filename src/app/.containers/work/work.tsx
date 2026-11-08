@@ -1,4 +1,6 @@
 "use client";
+import meow from "./meow.jpg";
+import pro from "./pro.png";
 import {
   Section,
   SectionHeader,
@@ -7,14 +9,13 @@ import {
   SectionSubtitle,
   ProjectsGrid,
   ProjectCard,
-  ProjectPreview,
-  FrameTag,
   ProjectHeader,
   ProjectTitle,
   ProjectSubtitle,
   ProjectDescription,
   TagContainer,
   Tag,
+  ImageContainer,
 } from "./workStyle";
 
 const Work = () => {
@@ -25,6 +26,7 @@ const Work = () => {
     description: string;
     tags: string[];
     link: string;
+    img: any;
   }
   const projects: Project[] = [
     {
@@ -35,6 +37,7 @@ const Work = () => {
         "A high-octane media platform fetching real-time show and movie data with zero loading latency.",
       tags: ["React", "API Integration", "CSS3"],
       link: "https://github.com/NekoBeast",
+      img: meow,
     },
     {
       id: "CHAPTER 02",
@@ -44,6 +47,7 @@ const Work = () => {
         "An interactive web space designed with custom layout architecture to showcase code & design paths.",
       tags: ["Next.js", "Tailwind CSS", "JavaScript"],
       link: "https://github.com/NekoBeast",
+      img: pro,
     },
   ];
   return (
@@ -62,9 +66,9 @@ const Work = () => {
         {projects.map((proj, idx) => (
           <ProjectCard key={idx}>
             <div>
-              <ProjectPreview>
-                <FrameTag>PROJECT PREVIEW IMAGE</FrameTag>
-              </ProjectPreview>
+              <ImageContainer
+                bgimage={typeof proj.img === "string" ? proj.img : proj.img.src}
+              ></ImageContainer>
 
               <ProjectHeader>
                 <SectionBadge>{proj.id}</SectionBadge>
